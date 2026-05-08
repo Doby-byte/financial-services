@@ -12,6 +12,23 @@ export NAV_MCP_URL=...
 ../../scripts/deploy-managed-agent.sh statement-auditor
 ```
 
+### Deploy via Apideck (unified accounting MCP, accounting-side tie-out)
+
+For accounting-side tie-out data (balance sheet, ledger accounts, invoices, payments), [Apideck's unified accounting MCP](../../plugins/vertical-plugins/apideck-erp) provides one URL across 20+ ERPs. Pair it with your fund-admin NAV source — the orchestrator can fan out both.
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+export APIDECK_API_KEY=apideck_...
+export APIDECK_APP_ID=...
+export APIDECK_CONSUMER_ID=...
+
+cp managed-agent-cookbooks/statement-auditor/agent.apideck.yaml \
+   managed-agent-cookbooks/statement-auditor/agent.yaml
+./scripts/deploy-managed-agent.sh statement-auditor
+```
+
+See [`./agent.apideck.yaml`](./agent.apideck.yaml). Read-only — flagger output stays in `./out/` for IR sign-off.
+
 ## Steering events
 
 See [`steering-examples.json`](./steering-examples.json).
